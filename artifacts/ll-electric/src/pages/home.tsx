@@ -133,71 +133,20 @@ export default function Home() {
         </div>
       </section>
 
-      {/* WHY US SECTION */}
-      <section id="about" className="py-24 bg-zinc-950 relative border-t border-white/5">
-        <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-16 items-center">
-            <FadeIn>
-              <div className="relative aspect-square md:aspect-[4/3] rounded-sm overflow-hidden border border-white/10 shadow-2xl">
-                <img 
-                  src="/wiring.png" 
-                  alt="Precise electrical wiring" 
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-transparent to-transparent" />
-                <div className="absolute bottom-6 left-6 right-6">
-                  <div className="bg-background/90 backdrop-blur border border-white/10 p-6 rounded-sm shadow-xl">
-                    <div className="flex items-center gap-4 mb-2">
-                      <div className="w-12 h-12 bg-primary rounded-sm flex items-center justify-center text-primary-foreground shrink-0">
-                        <CheckCircle2 className="h-6 w-6" />
-                      </div>
-                      <div>
-                        <h4 className="font-display font-bold text-white text-lg">Fully Licensed</h4>
-                        <p className="text-zinc-400 text-sm">ESA/ECRA Certified</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </FadeIn>
-            
-            <div>
-              <FadeIn>
-                <h2 className="font-display text-4xl font-bold text-white mb-6">Meticulous Craftsmanship.</h2>
-                <p className="text-lg text-zinc-300 mb-8">
-                  LL Electric is a boutique operation built on precision. Luke treats every home like his own—no shortcuts, no messy wires, and no guessing. 
-                  When you hire LL Electric, you're getting a perfectionist who respects your time and property.
-                </p>
-              </FadeIn>
-              
-              <div className="space-y-6">
-                {[
-                  { title: "Direct Communication", desc: "You deal directly with Luke from the first call to project completion." },
-                  { title: "Clean Workspaces", desc: "We leave your home exactly as we found it, or cleaner." },
-                  { title: "Up-front Pricing", desc: "No hidden fees or surprise charges. Honest, transparent quoting." }
-                ].map((item, i) => (
-                  <FadeIn key={i} delay={0.1 * i}>
-                    <div className="flex gap-4">
-                      <div className="mt-1 w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center shrink-0">
-                        <Zap className="h-3 w-3 text-primary" />
-                      </div>
-                      <div>
-                        <h3 className="font-bold text-white">{item.title}</h3>
-                        <p className="text-zinc-400">{item.desc}</p>
-                      </div>
-                    </div>
-                  </FadeIn>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* SERVICES SECTION */}
-      <section id="services" className="py-24 relative">
-        <div className="container mx-auto px-4">
+      <section id="services" className="py-24 relative overflow-hidden">
+        <div
+          className="absolute inset-0 opacity-[0.03] pointer-events-none"
+          style={{
+            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg stroke='%23EAB308' stroke-width='0.5'%3E%3Cpath d='M0 30h15m0 0v-15m0 15v15m15-15h15m0 0v-15m0 15v15M30 0v15m0 0h-15m15 0h15'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
+          }}
+        />
+        <div className="container mx-auto px-4 relative z-10">
           <FadeIn className="text-center max-w-2xl mx-auto mb-16">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary mb-4">
+              <Zap className="h-3 w-3" fill="currentColor" />
+              <span className="text-xs font-bold tracking-wider uppercase">What We Do</span>
+            </div>
             <h2 className="font-display text-4xl font-bold text-white mb-4">Electrical Services</h2>
             <p className="text-zinc-400 text-lg">Comprehensive residential and commercial solutions engineered for safety and performance.</p>
           </FadeIn>
@@ -205,10 +154,12 @@ export default function Home() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {services.map((service, i) => (
               <FadeIn key={i} delay={0.05 * i}>
-                <Card className="bg-zinc-900/50 border-white/5 hover:border-primary/50 transition-colors group overflow-hidden h-full rounded-sm">
+                <Card className="bg-zinc-900/50 border-white/5 hover:border-primary/40 hover:shadow-[0_0_20px_-5px_rgba(234,179,8,0.15)] transition-all group overflow-hidden h-full rounded-sm">
                   <CardContent className="p-8 relative">
                     <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full -mr-10 -mt-10 transition-transform group-hover:scale-110" />
-                    <service.icon className="h-10 w-10 text-primary mb-6 relative z-10" />
+                    <div className="relative z-10 w-12 h-12 rounded-sm bg-primary/10 border border-primary/20 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
+                      <service.icon className="h-6 w-6 text-primary" />
+                    </div>
                     <h3 className="text-xl font-bold text-white mb-3 relative z-10">{service.title}</h3>
                     <p className="text-zinc-400 relative z-10 leading-relaxed">{service.desc}</p>
                   </CardContent>
@@ -230,6 +181,86 @@ export default function Home() {
               </a>
             </div>
           </FadeIn>
+        </div>
+      </section>
+
+      {/* VOLTAGE DIVIDER */}
+      <div className="relative h-px mx-auto max-w-5xl">
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
+        <div className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-zinc-950 border border-primary/40 flex items-center justify-center shadow-[0_0_12px_2px_rgba(234,179,8,0.2)]">
+          <Zap className="h-4 w-4 text-primary" fill="currentColor" />
+        </div>
+      </div>
+
+      {/* WHY US SECTION */}
+      <section id="about" className="py-24 bg-zinc-950 relative overflow-hidden">
+        <div
+          className="absolute inset-0 opacity-[0.025] pointer-events-none"
+          style={{
+            backgroundImage: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='20' cy='20' r='1' fill='%23EAB308'/%3E%3C/svg%3E")`,
+          }}
+        />
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="grid md:grid-cols-2 gap-16 items-center">
+            <FadeIn>
+              <div className="relative aspect-square md:aspect-[4/3] rounded-sm overflow-hidden border border-white/10 shadow-2xl shadow-black/50">
+                <img 
+                  src="/wiring.png" 
+                  alt="Precise electrical wiring" 
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-transparent to-transparent" />
+                <div className="absolute inset-0 border border-primary/10 rounded-sm" />
+                <div className="absolute bottom-6 left-6 right-6">
+                  <div className="bg-background/90 backdrop-blur border border-white/10 p-6 rounded-sm shadow-xl">
+                    <div className="flex items-center gap-4 mb-2">
+                      <div className="w-12 h-12 bg-primary rounded-sm flex items-center justify-center text-primary-foreground shrink-0">
+                        <CheckCircle2 className="h-6 w-6" />
+                      </div>
+                      <div>
+                        <h4 className="font-display font-bold text-white text-lg">Fully Licensed</h4>
+                        <p className="text-zinc-400 text-sm">ESA/ECRA Certified</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </FadeIn>
+            
+            <div>
+              <FadeIn>
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary mb-6">
+                  <Zap className="h-3 w-3" fill="currentColor" />
+                  <span className="text-xs font-bold tracking-wider uppercase">About Luke</span>
+                </div>
+                <h2 className="font-display text-4xl font-bold text-white mb-6">Meticulous Craftsmanship.</h2>
+                <p className="text-lg text-zinc-300 mb-8">
+                  LL Electric is a boutique operation built on precision. Luke treats every home like his own—no shortcuts, no messy wires, and no guessing. 
+                  When you hire LL Electric, you're getting a perfectionist who respects your time and property.
+                </p>
+              </FadeIn>
+              
+              <div className="space-y-6">
+                {[
+                  { title: "Direct Communication", desc: "You deal directly with Luke from the first call to project completion." },
+                  { title: "Clean Workspaces", desc: "We leave your home exactly as we found it, or cleaner." },
+                  { title: "Up-front Pricing", desc: "No hidden fees or surprise charges. Honest, transparent quoting." }
+                ].map((item, i) => (
+                  <FadeIn key={i} delay={0.1 * i}>
+                    <div className="flex gap-4 p-4 rounded-sm border border-white/5 bg-zinc-900/30 hover:border-primary/20 transition-colors">
+                      <div className="mt-1 w-8 h-8 rounded-sm bg-primary/15 border border-primary/20 flex items-center justify-center shrink-0">
+                        <Zap className="h-4 w-4 text-primary" />
+                      </div>
+                      <div>
+                        <h3 className="font-bold text-white">{item.title}</h3>
+                        <p className="text-zinc-400">{item.desc}</p>
+                      </div>
+                    </div>
+                  </FadeIn>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 

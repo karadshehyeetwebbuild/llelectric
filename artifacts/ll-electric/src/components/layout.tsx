@@ -28,6 +28,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </div>
 
           <nav className="hidden md:flex items-center gap-8">
+            <button onClick={() => scrollTo('hero')} className="text-sm font-medium text-zinc-300 hover:text-white transition-colors" data-testid="link-home">Home</button>
             <button onClick={() => scrollTo('services')} className="text-sm font-medium text-zinc-300 hover:text-white transition-colors" data-testid="link-services">Services</button>
             <button onClick={() => scrollTo('about')} className="text-sm font-medium text-zinc-300 hover:text-white transition-colors" data-testid="link-about">About</button>
             <button onClick={() => scrollTo('reviews')} className="text-sm font-medium text-zinc-300 hover:text-white transition-colors" data-testid="link-reviews">Reviews</button>
