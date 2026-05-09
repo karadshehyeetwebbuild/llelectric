@@ -114,9 +114,9 @@ export default function Home() {
                 variant="outline" 
                 className="w-full sm:w-auto h-14 px-8 text-lg font-bold border-white/20 hover:bg-white/5 gap-2"
                 onClick={() => scrollTo('contact')}
-                data-testid="button-hero-quote"
+                data-testid="button-hero-contact"
               >
-                Request a Quote
+                Get in Touch
                 <ArrowRight className="h-5 w-5" />
               </Button>
             </FadeIn>
@@ -292,7 +292,7 @@ export default function Home() {
               <FadeIn>
                 <h2 className="font-display text-4xl font-bold text-white mb-4">Let's Talk Power.</h2>
                 <p className="text-zinc-400 text-lg">
-                  Reach out for a free consultation and quote. We respond to all inquiries promptly.
+                  Reach out and we'll get back to you promptly. No pressure, just answers.
                 </p>
               </FadeIn>
               

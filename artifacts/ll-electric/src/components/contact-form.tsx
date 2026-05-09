@@ -153,7 +153,7 @@ export function ContactForm() {
         />
         <Button type="submit" size="lg" className="w-full font-bold text-base" data-testid="button-submit">
           <Send className="mr-2 h-5 w-5" />
-          Request a Quote
+          Send Message
         </Button>
       </form>
     </Form>

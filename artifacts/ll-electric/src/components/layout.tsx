@@ -28,7 +28,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </div>
 
           <nav className="hidden md:flex items-center gap-8">
-            <button onClick={() => scrollTo('hero')} className="text-sm font-medium text-zinc-300 hover:text-white transition-colors" data-testid="link-home">Home</button>
             <button onClick={() => scrollTo('services')} className="text-sm font-medium text-zinc-300 hover:text-white transition-colors" data-testid="link-services">Services</button>
             <button onClick={() => scrollTo('about')} className="text-sm font-medium text-zinc-300 hover:text-white transition-colors" data-testid="link-about">About</button>
             <button onClick={() => scrollTo('reviews')} className="text-sm font-medium text-zinc-300 hover:text-white transition-colors" data-testid="link-reviews">Reviews</button>
@@ -36,13 +35,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </nav>
 
           <div className="flex items-center gap-4">
-            <a href="tel:416-716-6988" className="hidden sm:flex items-center gap-2 text-white hover:text-primary transition-colors group" data-testid="link-phone-nav">
-              <Phone className="h-4 w-4 group-hover:animate-pulse" />
-              <span className="font-bold tracking-tight">(416) 716-6988</span>
+            <a
+              href="tel:416-716-6988"
+              className="flex items-center gap-2 bg-primary text-primary-foreground font-bold px-5 py-2.5 rounded-none hover:bg-primary/90 transition-colors shadow-[0_0_20px_-5px_rgba(234,179,8,0.5)] hover:shadow-[0_0_30px_-5px_rgba(234,179,8,0.7)]"
+              data-testid="button-nav-call"
+            >
+              <Phone className="h-4 w-4" />
+              <span className="tracking-tight">(416) 716-6988</span>
             </a>
-            <Button onClick={() => scrollTo('contact')} className="font-bold" data-testid="button-nav-cta">
-              Get a Quote
-            </Button>
           </div>
         </div>
       </header>
