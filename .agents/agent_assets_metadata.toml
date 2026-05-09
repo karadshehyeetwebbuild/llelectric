@@ -1,0 +1,14 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "Q16dPlY4reUBFhxESwO-h"
+uri = "file://artifacts/ll-electric/public/hero-bg.png"
+type = "image"
+title = "Electrical tools dark cinematic"
+
+[[generated]]
+id = "qU46IcnvzUkEMAp8N97hw"
+uri = "file://artifacts/ll-electric/public/wiring.png"
+type = "image"
+title = "Precise wiring close up"

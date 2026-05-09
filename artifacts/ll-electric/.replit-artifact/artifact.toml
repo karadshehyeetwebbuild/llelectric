@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "LL Electric"
+version = "1.0.0"
+id = "artifacts/ll-electric"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22997
+
+[services.development]
+run = "pnpm --filter @workspace/ll-electric run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/ll-electric", "run", "build" ]
+publicDir = "artifacts/ll-electric/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22997"
+BASE_PATH = "/"
